@@ -1,0 +1,104 @@
+/* Hotwire Astra UI - Core Styles
+  Customization: Override these variables in your application.css 
+*/
+:root {
+  /* Layout & Depth */
+  --astra-modal-z: 1000;
+  --astra-modal-max-width: 500px;
+  --astra-modal-radius: 0.75rem;
+  --astra-modal-bg: #ffffff;
+  --astra-backdrop-color: rgba(15, 23, 42, 0.6);
+  --astra-backdrop-blur: 4px;
+
+  /* Animation Timings */
+  --astra-transition-timing: cubic-bezier(0.4, 0, 0.2, 1);
+  --astra-transition-duration: 300ms;
+}
+
+/* --- Backdrop --- */
+.astra-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--astra-modal-z);
+  background-color: var(--astra-backdrop-color);
+  backdrop-filter: blur(var(--astra-backdrop-blur));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  width: 100%;
+  
+  /* Initial state for animation */
+  opacity: 0;
+  transition: opacity var(--astra-transition-duration) var(--astra-transition-timing);
+}
+
+.astra-backdrop-enter-active {
+  opacity: 1;
+}
+
+.astra-modal-container {
+  width: 100%;
+  max-width: var(--astra-modal-max-width);
+  border-radius: var(--astra-modal-radius);
+  background: var(--astra-modal-bg);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+
+  /* Initial state for animation */
+  opacity: 0;
+  transform: translateY(20px) scale(0.95);
+  transition:
+    opacity var(--astra-transition-duration) var(--astra-transition-timing),
+    transform var(--astra-transition-duration) var(--astra-transition-timing);
+}
+
+.astra-modal-size-sm { --astra-modal-max-width: 360px; }
+.astra-modal-size-md { --astra-modal-max-width: 520px; }
+.astra-modal-size-lg { --astra-modal-max-width: 720px; }
+.astra-modal-size-xl { --astra-modal-max-width: 960px; }
+
+.astra-enter-active {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* --- Content Areas --- */
+.astra-modal-header {
+  padding: 1.25rem;
+  border-bottom: 1px solid #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.astra-modal-header h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.astra-modal-body {
+  padding: 1.5rem;
+}
+
+.astra-close-btn {
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  font-size: 1.5rem;
+  color: #94a3b8;
+  line-height: 1;
+}
+
+.astra-close-btn:hover {
+  color: #475569;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .astra-modal-backdrop,
+  .astra-modal-container {
+    transition: none;
+  }
+}

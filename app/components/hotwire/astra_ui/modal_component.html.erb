@@ -1,0 +1,31 @@
+<%= helpers.turbo_frame_tag @id, data: { turbo_action: "none" } do %>
+  <div data-controller="hotwire-astra-ui-modal"
+       data-hotwire-astra-ui-modal-backdrop-close-value="<%= backdrop_close_value %>"
+       <%= return_focus.present? ? "data-hotwire-astra-ui-modal-return-focus-value=\"#{return_focus}\"" : "" %>
+       data-hotwire-astra-ui-modal-target="backdrop"
+       data-action="click->hotwire-astra-ui-modal#backdropClick"
+       class="astra-modal-backdrop <%= @theme_class %>">
+    
+    <div class="astra-modal-container <%= size_class %>"
+         data-hotwire-astra-ui-modal-target="container"
+         data-action="click->hotwire-astra-ui-modal#stopPropagation"
+         role="dialog"
+         aria-modal="true"
+         <%= @title.present? ? "aria-labelledby=\"#{title_id}\"" : "aria-label=\"#{aria_label}\"" %>
+         tabindex="-1">
+      <div class="astra-modal-header">
+        <% if @title.present? %>
+          <h2 id="<%= title_id %>"><%= @title %></h2>
+        <% end %>
+        <button type="button" data-action="hotwire-astra-ui-modal#close" class="astra-close-btn" aria-label="Close dialog">&times;</button>
+      </div>
+      
+      <div class="astra-modal-body">
+        <%= content %>
+
+        <%# This is the "landing zone" for a potential second modal %>
+        <%= helpers.turbo_frame_tag next_modal_id %>
+      </div>
+    </div>
+  </div>
+<% end %>

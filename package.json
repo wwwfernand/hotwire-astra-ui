@@ -1,0 +1,20 @@
+{
+  "name": "@digi-archive/hotwire-astra-ui",
+  "version": "0.1.0",
+  "description": "Accessible Hotwire modal component for Rails (Turbo + Stimulus) with Importmap support",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    ".": "./app/javascript/hotwire-astra-ui.js",
+    "./styles.css": "./hotwire-astra-ui.css"
+  },
+  "files": [
+    "app/javascript/hotwire-astra-ui.js",
+    "hotwire-astra-ui.css",
+    "README.md",
+    "MIT-LICENSE"
+  ]
+}
